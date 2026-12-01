@@ -1,13 +1,10 @@
+import 'package:intl/intl.dart';
 import 'package:uuid/uuid.dart';
 
-final idGenerator = Uuid();
+const uuid = Uuid();
+final dateFormatter = DateFormat.yMd();
 
-enum ExpenseType {
-  food,
-  travel,
-  leisure,
-  work
-}
+enum ExpenseType { food, travel, leisure, work }
 
 class Expense {
   final String id;
@@ -16,10 +13,12 @@ class Expense {
   final DateTime date;
   final ExpenseType category;
 
-  Expense({ 
+  Expense({
+    required this.title,
+    required this.amount,
+    required this.date,
+    required this.category,
+  }) : id = uuid.v4();
 
-    required this.title, 
-    required this.amount, 
-    required this.date, 
-    required this.category}) : id = idGenerator.v4(); 
+  String get formattedDate => dateFormatter.format(date);
 }
