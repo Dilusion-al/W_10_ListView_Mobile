@@ -1,12 +1,11 @@
-import 'models/expense.dart';
+import 'package:flutter/material.dart';
+import 'ui/expenses_screen.dart';
 
 void main() {
-  Expense e1 = Expense(
-    amount: 10,
-    title: "piano",
-    category: Category.leisure,
-    date: DateTime.now(),
+  runApp(
+    const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: ExpensesScreen(),
+    ),
   );
-
-  print(e1);
 }
